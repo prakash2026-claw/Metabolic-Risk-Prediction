@@ -46,6 +46,9 @@ sample_df = metabolic_risk_sample_train if dataset_choice == "Train" else metabo
 selected_idx = st.selectbox("Select a row to predict:", sample_df.index)
 selected_row = sample_df.loc[selected_idx]
 
+# 1. Reserve a spot ABOVE the form
+result_box0 = st.empty()
+
 left_col, right_col = st.columns([2, 1])
 
 with left_col:
@@ -55,9 +58,11 @@ with left_col:
 with right_col:
     # 3. Dynamically build the form with all columns from that row
     with st.form("prediction_form"):
-    
-        # Submit button for the form
-        submit_button = st.form_submit_button("Predict")
+
+        with result_box0.container():
+            # Submit button for the form
+            submit_button = st.form_submit_button("Predict")
+            
         st.write("Selected data is ...",dataset_choice,", row is...",selected_idx)
         
         user_inputs = {}
