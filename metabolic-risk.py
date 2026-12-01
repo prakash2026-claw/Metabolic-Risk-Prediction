@@ -61,7 +61,7 @@ with right_col:
 
         with result_box0.container():
             # Submit button for the form
-            submit_button = st.form_submit_button("Predict")
+            submit_button = st.form_submit_button(label="Predict",type="primary",icon=":material/send:",use_container_width=True)
             
         st.write("Selected data is ...",dataset_choice,", row is...",selected_idx)
         
